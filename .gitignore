@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.aurumpy_state/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.db
+*.sqlite
+*.sqlite3
+anmol_icon.png
+anmol_studio.ico
+
