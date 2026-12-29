@@ -44,9 +44,9 @@ class ExplorerPanel(tk.Frame):
         self.node_paths: Dict[str, Path] = {}
 
         hdr = _header(self, "EXPLORER", self.p, self.fonts)
-        ttk.Button(hdr, text="+File", style="Tool.TButton", command=self.create_file).pack(side="right", padx=2, pady=2)
-        ttk.Button(hdr, text="+Dir", style="Tool.TButton", command=self.create_folder).pack(side="right", padx=2, pady=2)
         ttk.Button(hdr, text="↻", width=3, style="Tool.TButton", command=self.refresh).pack(side="right", padx=2, pady=2)
+        ttk.Button(hdr, text="+Dir", width=5, style="Tool.TButton", command=self.create_folder).pack(side="right", padx=1, pady=2)
+        ttk.Button(hdr, text="+File", width=5, style="Tool.TButton", command=self.create_file).pack(side="right", padx=1, pady=2)
 
         self.folder_label = tk.Label(self, text="No folder open", anchor="w", bg=self.p["bg_gold_medium"], fg=self.p["fg_black"], font=self.fonts["ui_small_bold"], padx=6, pady=3)
         self.folder_label.pack(fill="x")

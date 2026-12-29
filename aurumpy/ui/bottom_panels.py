@@ -789,13 +789,13 @@ class BottomPanelHost(tk.Frame):
         self.profiler_tab = ProfilerTab(self.nb, palette, callbacks)
         self.tests_tab = TestsTab(self.nb, palette, callbacks)
 
-        self.nb.add(self.output_tab, text=" Run Output ")
-        self.nb.add(self.problems_tab, text=" Problems ")
-        self.nb.add(self.debugger_tab, text=" Debugger ")
-        self.nb.add(self.terminal_tab, text=" Terminal ")
-        self.nb.add(self.repl_tab, text=" Python Console ")
-        self.nb.add(self.profiler_tab, text=" Profiler ")
-        self.nb.add(self.tests_tab, text=" Tests ")
+        self.nb.add(self.output_tab, text="Run Output")
+        self.nb.add(self.problems_tab, text="Problems")
+        self.nb.add(self.debugger_tab, text="Debugger")
+        self.nb.add(self.terminal_tab, text="Terminal")
+        self.nb.add(self.repl_tab, text="Console")
+        self.nb.add(self.profiler_tab, text="Profiler")
+        self.nb.add(self.tests_tab, text="Tests")
 
     def focus_tab(self, tab_widget: tk.Widget) -> None:
         self.nb.select(tab_widget)

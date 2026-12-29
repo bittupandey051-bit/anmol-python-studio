@@ -2,6 +2,8 @@
 
 **Anmol Python Studio** is a full-featured Python development environment built for Windows styled after **VS Code Light Modern** (`#FFFFFF` white editor, `#F8F8F8` workbench, `#E5E5E5` hairlines, crisp black text, and `#005FB8` blue accents) plus selectable **getdesign.md** light themes.
 
+![Anmol Python Studio](docs/screenshot.png)
+
 ## Launching Anmol Python Studio
 - Double-click **`launch.bat`**, or run:
   ```powershell

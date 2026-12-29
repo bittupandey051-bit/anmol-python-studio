@@ -80,15 +80,17 @@ class AurumPyWindow(tk.Tk):
         self.minsize(1024, 640)
         self.configure(bg=self.p["blue_chrome"])
         try:
-            custom_png = Path(__file__).resolve().parents[2] / "anmol_icon.png"
-            if custom_png.exists():
+            use_generic = bool(os.environ.get("AURUMPY_GENERIC_ICON"))
+            root_dir = Path(__file__).resolve().parents[2]
+            custom_png = root_dir / "anmol_icon.png"
+            if not use_generic and custom_png.exists():
                 self._app_icon_img = tk.PhotoImage(file=str(custom_png))
                 self.iconphoto(True, self._app_icon_img)
             else:
                 self.iconphoto(True, self.icons.get("logo", 32))
-            custom_ico = Path(__file__).resolve().parents[2] / "anmol_studio.ico"
-            if os.name == "nt" and custom_ico.exists():
-                self.iconbitmap(default=str(custom_ico))
+            ico_path = (root_dir / "aurumpy.ico") if use_generic else (root_dir / "anmol_studio.ico")
+            if os.name == "nt" and ico_path.exists():
+                self.iconbitmap(default=str(ico_path))
         except Exception:
             pass
 
@@ -107,8 +109,8 @@ class AurumPyWindow(tk.Tk):
 
         self._build_menu_bar()
         self._build_toolbar()
-        self._build_main_layout()
         self._build_status_bar()
+        self._build_main_layout()
         self._bind_global_shortcuts()
 
         # Load workspace and restore previous session
@@ -138,9 +140,9 @@ class AurumPyWindow(tk.Tk):
             w = self.h_paned.winfo_width()
             h = self.v_paned.winfo_height()
             if w > 600:
-                self.h_paned.sashpos(0, 235)
+                self.h_paned.sashpos(0, 250)
                 if self.right_drawer_visible:
-                    self.h_paned.sashpos(1, w - 290)
+                    self.h_paned.sashpos(1, w - 310)
             if h > 350 and self.bottom_visible:
                 self.v_paned.sashpos(0, int(h * 0.68))
         except Exception:

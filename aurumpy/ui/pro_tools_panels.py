@@ -55,7 +55,7 @@ class AssistantPanel(tk.Frame):
         ttk.Button(actions, text="Generate Docstring at Cursor", command=self.gen_docstring).pack(fill="x", pady=2)
         ttk.Button(actions, text="Generate Unit Tests", style="Gold.TButton", command=self.gen_tests).pack(fill="x", pady=2)
 
-        tk.Label(self, text="Ask Question (Offline AST or Configured AI):", bg=self.p["bg_gold_medium"], fg=self.p["fg_black"], font=self.fonts["ui_small_bold"], anchor="w", padx=6).pack(fill="x")
+        tk.Label(self, text="Ask Assistant (Offline AST / Optional AI):", bg=self.p["bg_gold_medium"], fg=self.p["fg_black"], font=self.fonts["ui_small_bold"], anchor="w", padx=6).pack(fill="x")
         ask_row = tk.Frame(self, bg=self.p["bg_gold_light"], padx=6, pady=4)
         ask_row.pack(fill="x")
         self.prompt_var = tk.StringVar()

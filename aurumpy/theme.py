@@ -366,7 +366,7 @@ def apply_ttk_theme(root: tk.Misc, palette: Dict[str, str] | None = None, ui_siz
         background=p["bg_gold_medium"],
         foreground=p["fg_charcoal"],
         bordercolor=p["gold_border"],
-        padding=(10, 4),
+        padding=(7, 4),
         font=fonts["ui"],
     )
     style.map(
